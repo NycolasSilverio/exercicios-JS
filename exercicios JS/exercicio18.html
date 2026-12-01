@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 18</title>
+</head>
+<body>
+  <h2>Exercício 18 - Tabuada (Múltiplos Menores que 1000)</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const n = parseInt(prompt("Digite um número inteiro maior que zero:"));
+      if (isNaN(n) || n <= 0) {
+        document.getElementById("resultado").textContent = "Digite um número inteiro maior que zero.";
+        return;
+      }
+
+      let saida = "";
+      for (let i = 1; n * i < 1000; i++) {
+        saida += n + " x " + i + " = " + (n * i) + "\n";
+      }
+
+      document.getElementById("resultado").textContent = saida;
+    }
+  </script>
+</body>
+</html>

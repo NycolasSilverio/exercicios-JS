@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 16</title>
+</head>
+<body>
+  <h2>Exercício 16 - 30 Primeiros Termos de uma PA</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const primeiro = parseFloat(prompt("Digite o primeiro termo da PA:"));
+      const razao = parseFloat(prompt("Digite a razão da PA:"));
+      const pa = [];
+      let atual = primeiro;
+
+      for (let i = 0; i < 30; i++) {
+        pa.push(atual);
+        atual += razao;
+      }
+
+      document.getElementById("resultado").textContent = pa.join(", ");
+    }
+  </script>
+</body>
+</html>

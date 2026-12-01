@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 08</title>
+</head>
+<body>
+  <h2>Exercício 08 - Agrupamento entre 0 e N (Pares, Ímpares ou Múltiplos de 5)</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const n = parseInt(prompt("Digite um número maior que zero:"));
+      if (isNaN(n) || n <= 0) {
+        document.getElementById("resultado").textContent = "O número precisa ser maior que zero.";
+        return;
+      }
+
+      const opcao = prompt("Escolha:\n1 - Pares\n2 - Ímpares\n3 - Múltiplos de 5").trim();
+      const lista = [];
+
+      for (let i = 1; i <= n; i++) {
+        if (opcao === "1" && i % 2 === 0) lista.push(i);
+        else if (opcao === "2" && i % 2 !== 0) lista.push(i);
+        else if (opcao === "3" && i % 5 === 0) lista.push(i);
+      }
+
+      if (opcao !== "1" && opcao !== "2" && opcao !== "3") {
+        document.getElementById("resultado").textContent = "Opção inválida.";
+      } else if (lista.length === 0) {
+        document.getElementById("resultado").textContent = "Para esse grupo de números não foi possível apresentar os valores.";
+      } else {
+        document.getElementById("resultado").textContent = "Valores: " + lista.join(", ");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 02</title>
+</head>
+<body>
+  <h2>Exercício 02 - Vogais e Consoantes</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const frase = prompt("Digite uma frase:");
+      let vogais = "";
+      let consoantes = "";
+
+      for (let i = 0; i < frase.length; i++) {
+        const c = frase[i];
+        if (/[aeiouáéíóúâêôãõàü]/i.test(c)) {
+          vogais += c + " ";
+        } else if (/[bcdfghjklmnpqrstvwxyzç]/i.test(c)) {
+          consoantes += c + " ";
+        }
+      }
+
+      document.getElementById("resultado").textContent =
+        "Vogais: " + vogais + "\n" +
+        "Consoantes: " + consoantes;
+    }
+  </script>
+</body>
+</html>

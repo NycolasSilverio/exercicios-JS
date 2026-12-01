@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 12</title>
+</head>
+<body>
+  <h2>Exercício 12 - Converter Horas em Minutos e Segundos</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const horas = parseFloat(prompt("Digite o valor em horas:"));
+      const minutos = horas * 60;
+      const segundos = horas * 3600;
+
+      document.getElementById("resultado").textContent =
+        horas + " hora(s) = " + minutos + " minutos = " + segundos + " segundos.";
+    }
+  </script>
+</body>
+</html>

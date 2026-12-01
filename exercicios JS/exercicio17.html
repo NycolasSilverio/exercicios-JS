@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 17</title>
+</head>
+<body>
+  <h2>Exercício 17 - Equação do Segundo Grau</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const a = parseFloat(prompt("Digite o valor de A:"));
+      if (a === 0) {
+        document.getElementById("resultado").textContent = "A é igual a zero. A equação não é do segundo grau.";
+        return;
+      }
+
+      const b = parseFloat(prompt("Digite o valor de B:"));
+      const c = parseFloat(prompt("Digite o valor de C:"));
+      const delta = b ** 2 - 4 * a * c;
+
+      if (delta < 0) {
+        document.getElementById("resultado").textContent = "Delta = " + delta + ". A equação não possui raízes reais.";
+      } else if (delta === 0) {
+        const x = -b / (2 * a);
+        document.getElementById("resultado").textContent = "Delta = 0. Apenas uma raiz real: x = " + x;
+      } else {
+        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        document.getElementById("resultado").textContent =
+          "Delta = " + delta + "\nDuas raízes reais: x1 = " + x1 + " e x2 = " + x2;
+      }
+    }
+  </script>
+</body>
+</html>

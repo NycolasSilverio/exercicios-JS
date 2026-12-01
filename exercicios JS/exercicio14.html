@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 14</title>
+</head>
+<body>
+  <h2>Exercício 14 - Conversão de Dólar para Real</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const cotacao = parseFloat(prompt("Digite a cotação do dólar (R$):"));
+      const dolares = parseFloat(prompt("Digite a quantidade de dólares (US$):"));
+      const reais = dolares * cotacao;
+
+      document.getElementById("resultado").textContent =
+        "US$ " + dolares.toFixed(2) + " = R$ " + reais.toFixed(2);
+    }
+  </script>
+</body>
+</html>

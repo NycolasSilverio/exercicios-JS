@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 06</title>
+</head>
+<body>
+  <h2>Exercício 06 - Bônus de Final de Ano</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const salario = parseFloat(prompt("Digite o salário (R$):"));
+      const tempo = parseFloat(prompt("Digite o tempo de serviço (anos):"));
+
+      const percentual = tempo >= 6 ? 0.20 : 0.10;
+      const bonus = salario * percentual;
+
+      document.getElementById("resultado").textContent =
+        "Percentual: " + (percentual * 100) + "%\n" +
+        "Valor do bônus: R$ " + bonus.toFixed(2);
+    }
+  </script>
+</body>
+</html>

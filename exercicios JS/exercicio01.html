@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 01</title>
+</head>
+<body>
+  <h2>Exercício 01 - Aprovação em LAEC</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const tabela = { A: 4, B: 3, C: 2, D: 1 };
+      let somaConceitos = 0;
+      let somaFreq = 0;
+
+      for (let i = 1; i <= 3; i++) {
+        const conceito = prompt("Conceito do " + i + "º trimestre (A, B, C ou D):").trim().toUpperCase();
+        const freq = parseFloat(prompt("Frequência do " + i + "º trimestre (0 a 100):"));
+
+        if (!(conceito in tabela) || isNaN(freq) || freq < 0 || freq > 100) {
+          document.getElementById("resultado").textContent = "Entrada inválida.";
+          return;
+        }
+
+        somaConceitos += tabela[conceito];
+        somaFreq += freq;
+      }
+
+      const mediaConceito = somaConceitos / 3;
+      const mediaFreq = somaFreq / 3;
+
+      let msg = "Frequência média: " + mediaFreq.toFixed(1) + "%\n";
+      if (mediaConceito >= 2 && mediaFreq >= 75) {
+        msg += "Situação: Aprovado(a) em LAEC.";
+      } else {
+        msg += "Situação: Reprovado(a) em LAEC.";
+      }
+
+      document.getElementById("resultado").textContent = msg;
+    }
+  </script>
+</body>
+</html>

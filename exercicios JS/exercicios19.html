@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de 19 Exercícios em JavaScript</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      color: #f8fafc;
+    }
+
+    p.subtitulo {
+      margin: 0 0 20px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    button {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #334155;
+      border-color: #38bdf8;
+    }
+
+    button strong {
+      color: #38bdf8;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .painel-saida {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .topo-saida {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .topo-saida h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: #38bdf8;
+    }
+
+    .btn-limpar {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    pre#saida {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lista de Exercícios — JavaScript</h1>
+    <p class="subtitulo">Clique em um exercício abaixo para executar e ver o resultado no painel de saída.</p>
+
+    <div class="grid">
+      <button onclick="ex1()"><strong>Exercício 1</strong>Aprovação em LAEC</button>
+      <button onclick="ex2()"><strong>Exercício 2</strong>Vogais e consoantes</button>
+      <button onclick="ex3()"><strong>Exercício 3</strong>Operações com 2 números</button>
+      <button onclick="ex4()"><strong>Exercício 4</strong>Calculadora simples</button>
+      <button onclick="ex5()"><strong>Exercício 5</strong>Opções de pagamento</button>
+      <button onclick="ex6()"><strong>Exercício 6</strong>Bônus de final de ano</button>
+      <button onclick="ex7()"><strong>Exercício 7</strong>Pares, ímpares e múltiplos (+1000)</button>
+      <button onclick="ex8()"><strong>Exercício 8</strong>Agrupamento 0 até N (mult. 5)</button>
+      <button onclick="ex9()"><strong>Exercício 9</strong>30 termos de Fibonacci</button>
+      <button onclick="ex10()"><strong>Exercício 10</strong>Agrupamento 1 até N (mult. 6)</button>
+      <button onclick="ex11()"><strong>Exercício 11</strong>50 números entre 30 e 90</button>
+      <button onclick="ex12()"><strong>Exercício 12</strong>Horas em minutos e segundos</button>
+      <button onclick="ex13()"><strong>Exercício 13</strong>Soma pares e ímpares (20 núm.)</button>
+      <button onclick="ex14()"><strong>Exercício 14</strong>Conversão Dólar para Real</button>
+      <button onclick="ex15()"><strong>Exercício 15</strong>30 termos de uma PG</button>
+      <button onclick="ex16()"><strong>Exercício 16</strong>30 termos de uma PA</button>
+      <button onclick="ex17()"><strong>Exercício 17</strong>Equação do 2º grau</button>
+      <button onclick="ex18()"><strong>Exercício 18</strong>Tabuada (múltiplos &lt; 1000)</button>
+      <button onclick="ex19()"><strong>Exercício 19</strong>Pares e ímpares (+100)</button>
+    </div>
+
+    <div class="painel-saida">
+      <div class="topo-saida">
+        <h2 id="titulo-saida">Saída</h2>
+        <button class="btn-limpar" onclick="limparSaida()">Limpar</button>
+      </div>
+      <pre id="saida">Escolha um exercício acima para começar.</pre>
+    </div>
+  </div>
+
+  <script>
+    const saidaEl = document.getElementById("saida");
+    const tituloEl = document.getElementById("titulo-saida");
+
+    function iniciar(titulo) {
+      tituloEl.textContent = titulo;
+      saidaEl.textContent = "";
+    }
+
+    function escrever(texto) {
+      saidaEl.textContent += texto + "\n";
+    }
+
+    function limparSaida() {
+      tituloEl.textContent = "Saída";
+      saidaEl.textContent = "Escolha um exercício acima para começar.";
+    }
+
+    // 1) Aprovação em LAEC
+    function ex1() {
+      iniciar("Exercício 1 — Aprovação em LAEC");
+      const tabela = { A: 4, B: 3, C: 2, D: 1 };
+      let somaConceitos = 0;
+      let somaFreq = 0;
+
+      for (let i = 1; i <= 3; i++) {
+        const entradaConceito = prompt(`Conceito do ${i}º trimestre (A, B, C ou D):`);
+        if (entradaConceito === null) return escrever("Operação cancelada.");
+
+        const conceito = entradaConceito.trim().toUpperCase();
+        const entradaFreq = prompt(`Frequência do ${i}º trimestre (0 a 100):`);
+        if (entradaFreq === null) return escrever("Operação cancelada.");
+
+        const freq = parseFloat(entradaFreq);
+        if (!(conceito in tabela) || isNaN(freq) || freq < 0 || freq > 100) {
+          return escrever("Entrada inválida. Use conceitos A, B, C ou D e frequência entre 0 e 100.");
+        }
+
+        somaConceitos += tabela[conceito];
+        somaFreq += freq;
+      }
+
+      const mediaConceito = somaConceitos / 3;
+      const mediaFreq = somaFreq / 3;
+
+      if (mediaConceito >= 2 && mediaFreq >= 75) {
+        escrever(`Resultado: APROVADO(A) em LAEC!`);
+      } else {
+        escrever(`Resultado: REPROVADO(A) em LAEC.`);
+      }
+      escrever(`Frequência média: ${mediaFreq.toFixed(1)}%`);
+    }
+
+    // 2) Vogais e consoantes
+    function ex2() {
+      iniciar("Exercício 2 — Vogais e Consoantes");
+      const frase = prompt("Digite uma frase:");
+      if (frase === null) return escrever("Operação cancelada.");
+
+      const vogais = [];
+      const consoantes = [];
+
+      for (const char of frase) {
+        if (/[aeiouáéíóúâêôãõàü]/i.test(char)) {
+          vogais.push(char);
+        } else if (/[bcdfghjklmnpqrstvwxyzç]/i.test(char)) {
+          consoantes.push(char);
+        }
+      }
+
+      escrever(`Frase: ${frase}`);
+      escrever(`Vogais: ${vogais.join(" ")}`);
+      escrever(`Consoantes: ${consoantes.join(" ")}`);
+    }
+
+    // 3) Operações matemáticas com 2 números
+    function ex3() {
+      iniciar("Exercício 3 — Operações com 2 números");
+      const e1 = prompt("Digite o primeiro número:");
+      if (e1 === null) return escrever("Operação cancelada.");
+      const e2 = prompt("Digite o segundo número:");
+      if (e2 === null) return escrever("Operação cancelada.");
+
+      const n1 = parseFloat(e1);
+      const n2 = parseFloat(e2);
+      if (isNaN(n1) || isNaN(n2)) return escrever("Digite números válidos.");
+
+      escrever(`Números: ${n1} e ${n2}\n`);
+      escrever(`a) Soma: ${n1 + n2}`);
+      escrever(`b) Produto do 1º pelo quadrado do 2º: ${n1 * (n2 ** 2)}`);
+      escrever(`c) Quadrado do 1º número: ${n1 ** 2}`);
+      escrever(`d) Raiz quadrada da soma dos quadrados: ${Math.sqrt(n1 ** 2 + n2 ** 2)}`);
+      escrever(`e) Seno da diferença (radianos): ${Math.sin(n1 - n2)}`);
+    }
+
+    // 4) Calculadora de expressão simples
+    function ex4() {
+      iniciar("Exercício 4 — Calculadora Simples");
+      const e1 = prompt("Digite o primeiro valor:");
+      if (e1 === null) return escrever("Operação cancelada.");
+      const operador = prompt("Digite o operador (+, -, *, /):");
+      if (operador === null) return escrever("Operação cancelada.");
+      const e2 = prompt("Digite o segundo valor:");
+      if (e2 === null) return escrever("Operação cancelada.");
+
+      const v1 = parseFloat(e1);
+      const v2 = parseFloat(e2);
+      const op = operador.trim();
+      if (isNaN(v1) || isNaN(v2)) return escrever("Digite valores numéricos válidos.");
+
+      let resultado;
+      switch (op) {
+        case "+": resultado = v1 + v2; break;
+        case "-": resultado = v1 - v2; break;
+        case "*": resultado = v1 * v2; break;
+        case "/": resultado = v2 !== 0 ? v1 / v2 : "Erro (divisão por zero)"; break;
+        default: resultado = "Operador inválido";
+      }
+
+      escrever(`${v1} ${op} ${v2} = ${resultado}`);
+    }
+
+    // 5) Opções de pagamento com funções
+    function escolherOpcao() {
+      const msg =
+        "Opções de pagamento:\n" +
+        "a) À vista com 10% de desconto\n" +
+        "b) Em 2 vezes (preço da etiqueta)\n" +
+        "c) De 3 até 10 vezes com 3% de juros ao mês (compras acima de R$ 100,00)\n\n" +
+        "Digite a opção desejada (a, b ou c):";
+      const resp = prompt(msg);
+      return resp === null ? null : resp.trim().toLowerCase();
+    }
+
+    function pagamentoAVista(total) {
+      const final = total * 0.9;
+      escrever(`Opção A — À vista com 10% de desconto: R$ ${final.toFixed(2)}`);
+    }
+
+    function pagamentoDuasVezes(total) {
+      const parcela = total / 2;
+      escrever(`Opção B — 2x de R$ ${parcela.toFixed(2)} (Total: R$ ${total.toFixed(2)})`);
+    }
+
+    function pagamentoParcelado(total) {
+      if (total <= 100) {
+        return escrever("Opção C disponível somente para compras acima de R$ 100,00.");
+      }
+
+      const entradaParcelas = prompt("Em quantas vezes deseja parcelar (3 a 10)?");
+      if (entradaParcelas === null) return escrever("Operação cancelada.");
+
+      const parcelas = parseInt(entradaParcelas);
+      if (isNaN(parcelas) || parcelas < 3 || parcelas > 10) {
+        return escrever("Número de parcelas inválido. Escolha entre 3 e 10.");
+      }
+
+      const totalComJuros = total * Math.pow(1.03, parcelas);
+      const valorParcela = totalComJuros / parcelas;
+      escrever(`Opção C — ${parcelas}x de R$ ${valorParcela.toFixed(2)} (Total com juros: R$ ${totalComJuros.toFixed(2)})`);
+    }
+
+    function ex5() {
+      iniciar("Exercício 5 — Opções de Pagamento");
+      const entradaTotal = prompt("Digite o total gasto pelo cliente (R$):");
+      if (entradaTotal === null) return escrever("Operação cancelada.");
+
+      const totalGasto = parseFloat(entradaTotal);
+      if (isNaN(totalGasto) || totalGasto <= 0) return escrever("Valor inválido.");
+
+      const opcao = escolherOpcao();
+      if (opcao === null) return escrever("Operação cancelada.");
+
+      switch (opcao) {
+        case "a": pagamentoAVista(totalGasto); break;
+        case "b": pagamentoDuasVezes(totalGasto); break;
+        case "c": pagamentoParcelado(totalGasto); break;
+        default: escrever("Opção inválida.");
+      }
+    }
+
+    // 6) Bônus de final de ano
+    function ex6() {
+      iniciar("Exercício 6 — Bônus de Final de Ano");
+      const eSal = prompt("Digite o salário do funcionário (R$):");
+      if (eSal === null) return escrever("Operação cancelada.");
+      const eTempo = prompt("Digite o tempo de serviço (em anos):");
+      if (eTempo === null) return escrever("Operação cancelada.");
+
+      const salario = parseFloat(eSal);
+      const tempo = parseFloat(eTempo);
+      if (isNaN(salario) || isNaN(tempo)) return escrever("Valores inválidos.");
+
+      const percentual = tempo >= 6 ? 0.20 : 0.10;
+      const bonus = salario * percentual;
+
+      escrever(`Salário: R$ ${salario.toFixed(2)}`);
+      escrever(`Tempo de serviço: ${tempo} ano(s)`);
+      escrever(`Percentual de bônus: ${percentual * 100}%`);
+      escrever(`Valor do bônus: R$ ${bonus.toFixed(2)}`);
+    }
+
+    // 7) Pares, ímpares e múltiplos de 3, 4 e 5 (N até N + 1000)
+    function ex7() {
+      iniciar("Exercício 7 — Pares, Ímpares e Múltiplos de 3, 4 e 5 (até +1000)");
+      const entrada = prompt("Digite um número inteiro:");
+      if (entrada === null) return escrever("Operação cancelada.");
+
+      const inicio = parseInt(entrada);
+      if (isNaN(inicio)) return escrever("Número inválido.");
+
+      const pares = [], impares = [], mult3 = [], mult4 = [], mult5 = [];
+      for (let i = inicio; i <= inicio + 1000; i++) {
+        if (i % 2 === 0) pares.push(i);
+        else impares.push(i);
+        if (i % 3 === 0) mult3.push(i);
+        if (i % 4 === 0) mult4.push(i);
+        if (i % 5 === 0) mult5.push(i);
+      }
+
+      escrever(`Intervalo: ${inicio} até ${inicio + 1000}\n`);
+      escrever(`Pares:\n${pares.join(", ")}\n`);
+      escrever(`Ímpares:\n${impares.join(", ")}\n`);
+      escrever(`Múltiplos de 3:\n${mult3.join(", ")}\n`);
+      escrever(`Múltiplos de 4:\n${mult4.join(", ")}\n`);
+      escrever(`Múltiplos de 5:\n${mult5.join(", ")}`);
+    }
+
+    // 8) Agrupamento entre 0 e N (pares, ímpares ou múltiplos de 5)
+    function ex8() {
+      iniciar("Exercício 8 — Agrupamento entre 0 e N");
+      const entrada = prompt("Digite um número inteiro maior que zero:");
+      if (entrada === null) return escrever("Operação cancelada.");
+
+      const n = parseInt(entrada);
+      if (isNaN(n) || n <= 0) return escrever("O número precisa ser maior que zero.");
+
+      const grupo = prompt("Escolha o agrupamento:\n1 - Pares\n2 - Ímpares\n3 - Múltiplos de 5");
+      if (grupo === null) return escrever("Operação cancelada.");
+
+      const op = grupo.trim();
+      if (op !== "1" && op !== "2" && op !== "3") return escrever("Opção inválida.");
+
+      const resultado = [];
+      for (let i = 1; i <= n; i++) {
+        if (op === "1" && i % 2 === 0) resultado.push(i);
+        else if (op === "2" && i % 2 !== 0) resultado.push(i);
+        else if (op === "3" && i % 5 === 0) resultado.push(i);
+      }
+
+      if (resultado.length === 0) {
+        escrever("Para esse grupo de números não foi possível apresentar os valores.");
+      } else {
+        escrever(`Valores encontrados (0 a ${n}):\n${resultado.join(", ")}`);
+      }
+    }
+
+    // 9) 30 primeiros termos de Fibonacci
+    function ex9() {
+      iniciar("Exercício 9 — 30 Primeiros Termos de Fibonacci");
+      const fib = [];
+      let a = 1, b = 1;
+
+      for (let i = 0; i < 30; i++) {
+        fib.push(a);
+        const proximo = a + b;
+        a = b;
+        b = proximo;
+      }
+
+      escrever(fib.join(", "));
+    }
+
+    // 10) Agrupamento entre 1 e N (pares, ímpares ou múltiplos de 6)
+    function ex10() {
+      iniciar("Exercício 10 — Agrupamento entre 1 e N");
+      const entrada = prompt("Digite um número inteiro maior que zero:");
+      if (entrada === null) return escrever("Operação cancelada.");
+
+      const n = parseInt(entrada);
+      if (isNaN(n) || n <= 0) return escrever("O número precisa ser maior que zero.");
+
+      const grupo = prompt("Escolha o agrupamento:\n1 - Pares\n2 - Ímpares\n3 - Múltiplos de 6");
+      if (grupo === null) return escrever("Operação cancelada.");
+
+      const op = grupo.trim();
+      if (op !== "1" && op !== "2" && op !== "3") return escrever("Opção inválida.");
+
+      const resultado = [];
+      for (let i = 1; i <= n; i++) {
+        if (op === "1" && i % 2 === 0) resultado.push(i);
+        else if (op === "2" && i % 2 !== 0) resultado.push(i);
+        else if (op === "3" && i % 6 === 0) resultado.push(i);
+      }
+
+      if (resultado.length === 0) {
+        escrever("Para esse grupo de números não foi possível apresentar os valores.");
+      } else {
+        escrever(`Valores encontrados (1 a ${n}):\n${resultado.join(", ")}`);
+      }
+    }
+
+    // 11) 50 números — quantos estão entre 30 e 90
+    function ex11() {
+      iniciar("Exercício 11 — 50 Números entre 30 e 90");
+      let contador = 0;
+
+      for (let i = 1; i <= 50; i++) {
+        const entrada = prompt(`Digite o ${i}º de 50 números (Cancelar interrompe):`);
+        if (entrada === null) {
+          return escrever(`Operação cancelada no ${i}º número. Contagem parcial entre 30 e 90: ${contador}`);
+        }
+        const num = parseFloat(entrada);
+        if (isNaN(num)) {
+          alert("Digite um número válido.");
+          i--;
+          continue;
+        }
+        if (num >= 30 && num <= 90) contador++;
+      }
+
+      escrever(`Quantidade de números no intervalo entre 30 e 90: ${contador}`);
+    }
+
+    // 12) Horas em minutos e segundos
+    function ex12() {
+      iniciar("Exercício 12 — Conversão de Horas");
+      const entrada = prompt("Digite o valor em horas:");
+      if (entrada === null) return escrever("Operação cancelada.");
+
+      const horas = parseFloat(entrada);
+      if (isNaN(horas)) return escrever("Valor inválido.");
+
+      escrever(`${horas} hora(s) equivale a:`);
+      escrever(`- ${horas * 60} minutos`);
+      escrever(`- ${horas * 3600} segundos`);
+    }
+
+    // 13) 20 números — soma dos pares e soma dos ímpares
+    function ex13() {
+      iniciar("Exercício 13 — Soma dos Pares e Ímpares (20 números)");
+      let somaPares = 0;
+      let somaImpares = 0;
+
+      for (let i = 1; i <= 20; i++) {
+        const entrada = prompt(`Digite o ${i}º de 20 números inteiros (Cancelar interrompe):`);
+        if (entrada === null) {
+          return escrever(`Operação cancelada no ${i}º número.\nSoma parcial dos pares: ${somaPares}\nSoma parcial dos ímpares: ${somaImpares}`);
+        }
+        const num = parseInt(entrada);
+        if (isNaN(num)) {
+          alert("Digite um número inteiro válido.");
+          i--;
+          continue;
+        }
+        if (num % 2 === 0) somaPares += num;
+        else somaImpares += num;
+      }
+
+      escrever(`Soma dos valores pares: ${somaPares}`);
+      escrever(`Soma dos valores ímpares: ${somaImpares}`);
+    }
+
+    // 14) Conversão de Dólar para Real
+    function ex14() {
+      iniciar("Exercício 14 — Conversão Dólar (US$) para Real (R$)");
+      const eCot = prompt("Digite a cotação atual do dólar (R$):");
+      if (eCot === null) return escrever("Operação cancelada.");
+      const eDol = prompt("Digite a quantidade de dólares (US$):");
+      if (eDol === null) return escrever("Operação cancelada.");
+
+      const cotacao = parseFloat(eCot);
+      const dolares = parseFloat(eDol);
+      if (isNaN(cotacao) || isNaN(dolares)) return escrever("Valores inválidos.");
+
+      const reais = dolares * cotacao;
+      escrever(`Cotação: R$ ${cotacao.toFixed(2)}`);
+      escrever(`US$ ${dolares.toFixed(2)} = R$ ${reais.toFixed(2)}`);
+    }
+
+    // 15) 30 primeiros termos de uma PG
+    function ex15() {
+      iniciar("Exercício 15 — 30 Primeiros Termos de uma PG");
+      const eTermo = prompt("Digite o primeiro termo da PG:");
+      if (eTermo === null) return escrever("Operação cancelada.");
+      const eRazao = prompt("Digite a razão da PG:");
+      if (eRazao === null) return escrever("Operação cancelada.");
+
+      const primeiro = parseFloat(eTermo);
+      const razao = parseFloat(eRazao);
+      if (isNaN(primeiro) || isNaN(razao)) return escrever("Valores inválidos.");
+
+      const pg = [];
+      let atual = primeiro;
+      for (let i = 0; i < 30; i++) {
+        pg.push(atual);
+        atual *= razao;
+      }
+
+      escrever(pg.join(", "));
+    }
+
+    // 16) 30 primeiros termos de uma PA
+    function ex16() {
+      iniciar("Exercício 16 — 30 Primeiros Termos de uma PA");
+      const eTermo = prompt("Digite o primeiro termo da PA:");
+      if (eTermo === null) return escrever("Operação cancelada.");
+      const eRazao = prompt("Digite a razão da PA:");
+      if (eRazao === null) return escrever("Operação cancelada.");
+
+      const primeiro = parseFloat(eTermo);
+      const razao = parseFloat(eRazao);
+      if (isNaN(primeiro) || isNaN(razao)) return escrever("Valores inválidos.");
+
+      const pa = [];
+      let atual = primeiro;
+      for (let i = 0; i < 30; i++) {
+        pa.push(atual);
+        atual += razao;
+      }
+
+      escrever(pa.join(", "));
+    }
+
+    // 17) Raízes de uma equação do 2º grau
+    function ex17() {
+      iniciar("Exercício 17 — Equação do 2º Grau (ax² + bx + c)");
+      const eA = prompt("Digite o valor de A:");
+      if (eA === null) return escrever("Operação cancelada.");
+      const a = parseFloat(eA);
+      if (isNaN(a)) return escrever("Valor de A inválido.");
+
+      if (a === 0) {
+        return escrever("A é igual a zero. A equação não é do segundo grau.");
+      }
+
+      const eB = prompt("Digite o valor de B:");
+      if (eB === null) return escrever("Operação cancelada.");
+      const eC = prompt("Digite o valor de C:");
+      if (eC === null) return escrever("Operação cancelada.");
+
+      const b = parseFloat(eB);
+      const c = parseFloat(eC);
+      if (isNaN(b) || isNaN(c)) return escrever("Valores de B ou C inválidos.");
+
+      const delta = b ** 2 - 4 * a * c;
+      escrever(`Equação: ${a}x² + (${b})x + (${c}) = 0`);
+      escrever(`Delta = ${delta}`);
+
+      if (delta < 0) {
+        escrever("A equação não possui raízes reais.");
+      } else if (delta === 0) {
+        const x = -b / (2 * a);
+        escrever(`A equação possui apenas uma raiz real: x = ${x}`);
+      } else {
+        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        escrever(`A equação possui duas raízes reais:\nx1 = ${x1}\nx2 = ${x2}`);
+      }
+    }
+
+    // 18) Tabuada apenas com múltiplos menores que 1000
+    function ex18() {
+      iniciar("Exercício 18 — Tabuada (Múltiplos Menores que 1000)");
+      const entrada = prompt("Digite um número inteiro maior que zero:");
+      if (entrada === null) return escrever("Operação cancelada.");
+
+      const n = parseInt(entrada);
+      if (isNaN(n) || n <= 0) return escrever("Digite um número inteiro maior que zero.");
+
+      for (let i = 1; n * i < 1000; i++) {
+        escrever(`${n} x ${i} = ${n * i}`);
+      }
+    }
+
+    // 19) Pares e ímpares separadamente (N até N + 100)
+    function ex19() {
+      iniciar("Exercício 19 — Pares e Ímpares (até +100)");
+      const entrada = prompt("Digite um número inteiro:");
+      if (entrada === null) return escrever("Operação cancelada.");
+
+      const inicio = parseInt(entrada);
+      if (isNaN(inicio)) return escrever("Número inválido.");
+
+      const pares = [];
+      const impares = [];
+      for (let i = inicio; i <= inicio + 100; i++) {
+        if (i % 2 === 0) pares.push(i);
+        else impares.push(i);
+      }
+
+      escrever(`Intervalo: ${inicio} até ${inicio + 100}\n`);
+      escrever(`Pares:\n${pares.join(", ")}\n`);
+      escrever(`Ímpares:\n${impares.join(", ")}`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 13</title>
+</head>
+<body>
+  <h2>Exercício 13 - Soma dos Pares e Ímpares (20 Números)</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      let somaPares = 0;
+      let somaImpares = 0;
+
+      for (let i = 1; i <= 20; i++) {
+        const num = parseInt(prompt("Digite o " + i + "º número inteiro (de 20):"));
+        if (num % 2 === 0) {
+          somaPares += num;
+        } else {
+          somaImpares += num;
+        }
+      }
+
+      document.getElementById("resultado").textContent =
+        "Soma dos pares: " + somaPares + "\n" +
+        "Soma dos ímpares: " + somaImpares;
+    }
+  </script>
+</body>
+</html>

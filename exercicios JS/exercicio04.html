@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 04</title>
+</head>
+<body>
+  <h2>Exercício 04 - Calculadora Simples</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const v1 = parseFloat(prompt("Digite o primeiro valor:"));
+      const op = prompt("Digite o operador (+, -, *, /):").trim();
+      const v2 = parseFloat(prompt("Digite o segundo valor:"));
+      let res;
+
+      if (op === "+") res = v1 + v2;
+      else if (op === "-") res = v1 - v2;
+      else if (op === "*") res = v1 * v2;
+      else if (op === "/") res = v2 !== 0 ? v1 / v2 : "Erro (divisão por zero)";
+      else res = "Operador inválido";
+
+      document.getElementById("resultado").textContent = v1 + " " + op + " " + v2 + " = " + res;
+    }
+  </script>
+</body>
+</html>

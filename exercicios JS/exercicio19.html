@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 19</title>
+</head>
+<body>
+  <h2>Exercício 19 - Pares e Ímpares Separadamente (+100)</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function executar() {
+      const inicio = parseInt(prompt("Digite um número inteiro:"));
+      const pares = [];
+      const impares = [];
+
+      for (let i = inicio; i <= inicio + 100; i++) {
+        if (i % 2 === 0) pares.push(i);
+        else impares.push(i);
+      }
+
+      document.getElementById("resultado").textContent =
+        "Pares: " + pares.join(", ") + "\n\n" +
+        "Ímpares: " + impares.join(", ");
+    }
+  </script>
+</body>
+</html>

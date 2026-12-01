@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 05</title>
+</head>
+<body>
+  <h2>Exercício 05 - Opções de Pagamento</h2>
+  <button onclick="executar()">Executar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    function escolherOpcao() {
+      const texto =
+        "Escolha a opção de pagamento:\n" +
+        "a) À vista com 10% de desconto\n" +
+        "b) Em 2 vezes (preço da etiqueta)\n" +
+        "c) De 3 até 10 vezes com 3% de juros ao mês (acima de R$ 100,00)";
+      return prompt(texto).trim().toLowerCase();
+    }
+
+    function opcaoA(total) {
+      const final = total * 0.9;
+      return "À vista (10% de desconto): R$ " + final.toFixed(2);
+    }
+
+    function opcaoB(total) {
+      const parcela = total / 2;
+      return "2x de R$ " + parcela.toFixed(2) + " (Total: R$ " + total.toFixed(2) + ")";
+    }
+
+    function opcaoC(total) {
+      if (total <= 100) {
+        return "Opção disponível somente para compras acima de R$ 100,00.";
+      }
+      const parcelas = parseInt(prompt("Em quantas vezes deseja parcelar (3 a 10)?"));
+      if (isNaN(parcelas) || parcelas < 3 || parcelas > 10) {
+        return "Número de parcelas inválido.";
+      }
+      const totalComJuros = total * Math.pow(1.03, parcelas);
+      const valorParcela = totalComJuros / parcelas;
+      return parcelas + "x de R$ " + valorParcela.toFixed(2) + " (Total: R$ " + totalComJuros.toFixed(2) + ")";
+    }
+
+    function executar() {
+      const total = parseFloat(prompt("Digite o total gasto pelo cliente (R$):"));
+      const opcao = escolherOpcao();
+      let msg;
+
+      if (opcao === "a") msg = opcaoA(total);
+      else if (opcao === "b") msg = opcaoB(total);
+      else if (opcao === "c") msg = opcaoC(total);
+      else msg = "Opção inválida.";
+
+      document.getElementById("resultado").textContent = msg;
+    }
+  </script>
+</body>
+</html>
